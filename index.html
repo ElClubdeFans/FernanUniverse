@@ -2,150 +2,131 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light only">
-<title>Fernan - FernanUniverse</title>
+<title>Wiki del ARG</title>
 <style>
-:root{color-scheme:light only}
-*{box-sizing:border-box}
-body{
-margin:0;padding:18px 10px 90px;
-font-family:Tahoma,Verdana,Arial,sans-serif;color:#202122;
-background:
-/* nubes detalladas tipo XP: bolitas blancas con sombra gris abajo */
-body{
-background:
-radial-gradient(circle 55px at 12% 90px,#fff 98%,transparent),
-radial-gradient(circle 75px at 20% 70px,#fff 98%,transparent),
-radial-gradient(circle 50px at 28% 95px,#f4f9ff 98%,transparent),
-radial-gradient(ellipse 190px 42px at 20% 130px,#cfe3f5 98%,transparent),
-radial-gradient(circle 60px at 72% 80px,#fff 98%,transparent),
-radial-gradient(circle 85px at 82% 60px,#fff 98%,transparent),
-radial-gradient(circle 55px at 91% 90px,#f4f9ff 98%,transparent),
-radial-gradient(ellipse 220px 46px at 82% 125px,#cfe3f5 98%,transparent),
-radial-gradient(circle 45px at 52% 240px,#ffffffee 98%,transparent),
-radial-gradient(circle 65px at 60% 225px,#ffffffee 98%,transparent),
-radial-gradient(ellipse 170px 38px at 56% 275px,#d7e9f7cc 98%,transparent),
-radial-gradient(circle 12px at 10% 50%,#5e0000 98%,transparent),
-radial-gradient(circle 9px at 90% 55%,#4a0000 98%,transparent),
-radial-gradient(ellipse 60px 30px at 93% 62%,#420404cc 60%,transparent 61%),
-radial-gradient(circle 20px at 5% 68%,#560303 98%,transparent),
-radial-gradient(ellipse 90px 40px at 88% 77%,#380202dd 60%,transparent 61%),
-radial-gradient(circle 26px at 12% 85%,#450202 98%,transparent),
-radial-gradient(ellipse 120px 52px at 90% 93%,#2b0101 60%,transparent 61%),
-linear-gradient(#2478cc 0%,#4f9fe0 10%,#7dbfeb 20%,#a9d6f2 30%,#c2d3e2 39%,#94879b 48%,#5f3644 57%,#421218 66%,#2e060a 75%,#1c0204 84%,#0d0000 92%,#000 100%);
-}
-/* sangre desde la mitad */
-radial-gradient(circle 12px at 10% 50%,#5e0000 98%,transparent),
-radial-gradient(circle 6px at 13% 51%,#6e0505 98%,transparent),
-radial-gradient(circle 9px at 90% 55%,#4a0000 98%,transparent),
-radial-gradient(ellipse 60px 30px at 93% 62%,#420404cc 60%,transparent 61%),
-radial-gradient(circle 20px at 5% 68%,#560303 98%,transparent),
-radial-gradient(ellipse 90px 40px at 88% 77%,#380202dd 60%,transparent 61%),
-radial-gradient(circle 26px at 12% 85%,#450202 98%,transparent),
-radial-gradient(ellipse 120px 52px at 90% 93%,#2b0101 60%,transparent 61%),
-radial-gradient(circle 34px at 7% 98%,#330101 98%,transparent),
-/* cielo que se pudre */
-linear-gradient(#2478cc 0%,#4f9fe0 10%,#7dbfeb 20%,#a9d6f2 30%,#c2d3e2 39%,#94879b 48%,#5f3644 57%,#421218 66%,#2e060a 75%,#1c0204 84%,#0d0000 92%,#000 100%);
-min-height:100vh;
-}
-a{color:#0645ad;text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:980px;margin:0 auto}
-.win{background:#fff;border:2px outset #d4d0c8;box-shadow:4px 4px 0 rgba(0,0,0,.4);margin-bottom:18px}
-.bar{background:linear-gradient(90deg,#0058e6,#3a93ff 60%,#0058e6);color:#fff;font-weight:bold;font-size:13px;padding:6px 10px;display:flex;justify-content:space-between}
-/* pudricion progresiva de los 15 */
-.win:nth-child(7){background:#fffafa}
-.win:nth-child(8){background:#fdf0f0}
-.win:nth-child(9){background:#f6dfdf}
-.win:nth-child(10){background:#eccaca}
-.win:nth-child(11){background:#ddb0b0}
-.win:nth-child(12){background:#c48d8d;color:#2b0d0d}
-.win:nth-child(13){background:#9a5f5f;color:#fff0f0;border-color:#6e3535}
-.win:nth-child(14){background:#63302f;color:#f3dcdc;border-color:#451414}
-.win:nth-child(15){background:#351214;color:#ecd2d2;border-color:#2b0507}
-.win:nth-child(16){background:#140304;color:#e2c4c4;border-color:#1c0102}
-.win:nth-child(n+13) h1,.win:nth-child(n+13) h2{border-color:#8a4a4a}
-.win:nth-child(n+13) a{color:#ffb3b3}
-.win:nth-child(n+13) .sub{color:#c9a3a3}
-.win:nth-child(n+13) .infobox{background:#2a0f11;border-color:#6e3535;color:#ecd2d2}
-.win:nth-child(n+13) .infobox th{background:#571c24}
-.win:nth-child(n+13) .infobox td{border-color:#451414}
-.win:nth-child(n+13) .foto{background:linear-gradient(#571c24,#140304);color:#e2c4c4}
-.win:nth-child(n+13) .toc{background:#2a0f11;border-color:#6e3535}
-.win:nth-child(9) .bar,.win:nth-child(10) .bar{background:linear-gradient(90deg,#3d3d7a,#6a5a96,#3d3d7a)}
-.win:nth-child(11) .bar,.win:nth-child(12) .bar{background:linear-gradient(90deg,#571c24,#8a2f3a,#571c24)}
-.win:nth-child(n+13) .bar{background:linear-gradient(90deg,#1c0102,#4a0505,#1c0102)}
-.body{padding:18px 22px}
-.tabs{font-size:13px;border-bottom:1px solid #a7d7f9;padding-bottom:6px}
-h1{font-family:Georgia,serif;font-weight:normal;font-size:34px;margin:10px 0 4px;border-bottom:1px solid #a2a9b1;padding-bottom:6px}
-.sub{font-size:13px;color:#54595d}
-p,li{font-size:15px;line-height:1.65}
-.infobox{float:right;width:255px;background:#f8f9fa;border:1px solid #a2a9b1;font-size:13px;margin:4px 0 14px 20px;border-collapse:collapse}
-.infobox th{background:#b8d4f0;padding:8px;font-size:16px}
-.infobox td{padding:6px 8px;border-top:1px solid #eaecf0;vertical-align:top}
-.foto{height:230px;background:linear-gradient(#87bfe8,#eaf6ff);display:flex;align-items:center;justify-content:center;color:#335;font-family:Georgia,serif;font-size:20px;text-align:center;padding:10px}
-.toc{background:#f8f9fa;border:1px solid #a2a9b1;display:inline-block;padding:10px 28px 10px 14px;font-size:14px}
-.menu{display:flex;flex-wrap:wrap;gap:8px}
-.menu a{background:#ece9d8;border:2px outset #fff;color:#000;padding:5px 14px;font-size:13px}
-@media(max-width:700px){.infobox{float:none;width:100%;margin:0 0 14px}.body{padding:15px}h1{font-size:29px}}
+  :root{color-scheme:light only}
+  *{box-sizing:border-box}
+  body{margin:0;padding:8px;color:#ff3;font:16px/1.4 "Times New Roman",serif;text-align:center;
+    background-color:#161616;
+    background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff 50%,transparent 51%),
+      radial-gradient(1px 1px at 90px 120px,#fff 50%,transparent 51%),
+      radial-gradient(1px 1px at 150px 60px,#aaa 50%,transparent 51%);
+    background-size:190px 170px,230px 210px,170px 250px}
+  .todo{max-width:1100px;margin:auto}
+  header,nav,main{border:2px ridge #998f30}
+  header{padding:28px 10px;background:radial-gradient(circle at 0 100%,#cde9ff 0,#2a6fb5 12%,#06122a 26%,#000 45%)}
+  header h1{margin:0;font-size:clamp(34px,8vw,84px);
+    background:linear-gradient(#ffe36a,#f26a12 55%,#a50d0d);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(2px 2px 0 #000)}
+  header p{margin:0;font-style:italic;color:#d8b25a}
+  .barra{display:flex;margin:3px 0;color:#c8a93a;background:#000;border:2px ridge #998f30}
+  .barra span{padding:3px}
+  .barra span:first-child{width:220px;border-right:2px ridge #998f30}
+  .barra span:last-child{flex:1}
+  .cuerpo{display:flex;gap:2px;align-items:stretch}
+  nav{width:220px;flex-shrink:0;text-align:left;padding:14px;box-sizing:border-box;background:#000}
+  nav a{display:block;margin:0 0 16px;font-size:18px}
+  a{color:#f90}
+  a:hover{color:#fff}
+  main{flex:1;min-width:0;height:72vh;overflow-y:scroll;padding:14px 22px;scrollbar-color:#c0c0c0 #eee;background:#000}
+  h2{color:#e11;font:italic 42px "Brush Script MT","Times New Roman",cursive;text-shadow:2px 2px #fc0;margin:10px 0}
+  h3{text-decoration:underline;margin-bottom:4px}
+  hr{border:1px inset #777}
+  img,video{max-width:100%;height:auto}
+  .hueco{border:2px dashed #777;color:#999;padding:30px 8px;margin:12px 0}
+  /* los 15 cuadritos de personajes */
+  .personajes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+  .cuadro{border:2px ridge #998f30;background:#0d0d0d;padding:10px;text-align:center}
+  .cuadro .hueco{margin:0 0 10px;padding:38px 6px}
+  .cuadro b{color:#ffe36a;font-size:18px}
+  .cuadro p{margin:6px 0 2px;font-size:14px;color:#ff3}
+  footer{margin-top:14px;font-weight:bold}
+  @media(max-width:800px){
+    .personajes{grid-template-columns:repeat(2,1fr)}
+    nav{width:160px}.barra span:first-child{width:160px}
+  }
+  @media(max-width:500px){
+    body{font-size:14px;padding:5px}
+    nav{width:28%;padding:6px;overflow-wrap:anywhere}
+    nav a{font-size:14px;margin-bottom:14px}
+    .barra span:first-child{width:28%}
+    main{height:70vh;padding:10px}
+    h2{font-size:34px}
+    .personajes{grid-template-columns:1fr}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="todo">
+  <header>
+    <h1>Nombre de tu ARG</h1>
+    <p>tu frase misteriosa aquí</p>
+  </header>
 
-<!-- ENCABEZADO -->
-<div class="win">
-<div class="bar"><span>FernanUniverse - Microsoft Internet Explorer</span><span>_ □ ✕</span></div>
-<div class="body"><div class="menu">
-<a href="#">Galería</a><a href="#">Incidentes</a><a href="#">El Club de Fans</a><a href="#">...</a>
-</div></div>
-</div>
+  <div class="barra"><span>.:Navegación:.</span><span>.:Página:.</span></div>
 
-<!-- 1 FERNAN -->
-<div class="win"><div class="bar"><span>Fernan - Artículo</span><span>_ □ ✕</span></div><div class="body">
-<div class="tabs"><b>Artículo</b> &nbsp; Discusión &nbsp;|&nbsp; Leer &nbsp; Editar &nbsp; Ver historial</div>
-<h1>Fernan</h1><div class="sub">De FernanUniverse, la enciclopedia libre.</div><br>
-<table class="infobox"><tr><th colspan="2">Fernan</th></tr>
-<tr><td colspan="2" style="padding:0"><div class="foto">[ foto de Fernan ]</div></td></tr>
-<tr><td><b>Nombre</b></td><td>[escribe aquí]</td></tr>
-<tr><td><b>Alias</b></td><td>[escribe aquí]</td></tr>
-<tr><td><b>Estado</b></td><td>[escribe aquí]</td></tr>
-<tr><td><b>Conocido por</b></td><td>[escribe aquí]</td></tr>
-<tr><td><b>Primera aparición</b></td><td>[escribe aquí]</td></tr></table>
-<p><b>Fernan</b> [escribe aquí la introducción].</p><p>[Segundo párrafo.]</p>
-<div class="toc"><b>Contenido</b><ol><li>[Sección]</li><li>[Sección]</li><li>[Sección]</li></ol></div>
-<div style="clear:both"></div></div></div>
+  <div class="cuerpo">
+    <nav>
+      <a href="#inicio">🏠 Inicio</a>
+      <a href="#noticias">📰 Noticias</a>
+      <a href="#personajes">👤 Personajes</a>
+      <a href="#videos">📼 Videos</a>
+      <a href="galeria/index.html">🖼️ Galería</a>
+      <a href="#puntos">...</a>
+    </nav>
 
-<!-- 2 AL 15: cambia [Nombre] en los 3 lugares de cada cuadrito -->
-<div class="win"><div class="bar"><span>[Nombre 2] - Artículo</span><span>_ □ ✕</span></div><div class="body"><div class="tabs"><b>Artículo</b> &nbsp; Discusión &nbsp;|&nbsp; Leer &nbsp; Editar &nbsp; Ver historial</div><h1>[Nombre 2]</h1><div class="sub">De FernanUniverse, la enciclopedia libre.</div><br><table class="infobox"><tr><th colspan="2">[Nombre 2]</th></tr><tr><td colspan="2" style="padding:0"><div class="foto">[ foto ]</div></td></tr><tr><td><b>Nombre</b></td><td>[escribe aquí]</td></tr><tr><td><b>Alias</b></td><td>[escribe aquí]</td></tr><tr><td><b>Estado</b></td><td>[escribe aquí]</td></tr><tr><td><b>Conocido por</b></td><td>[escribe aquí]</td></tr><tr><td><b>Primera aparición</b></td><td>[escribe aquí]</td></tr></table><p><b>[Nombre 2]</b> [escribe aquí la introducción].</p><p>[Segundo párrafo.]</p><div class="toc"><b>Contenido</b><ol><li>[Sección]</li><li>[Sección]</li><li>[Sección]</li></ol></div><div style="clear:both"></div></div></div>
+    <main>
+      <section id="inicio">
+        <h2>Inicio</h2>
+        <p><b>¡Bienvenido a la wiki!</b></p>
+        <p>Escribe aquí de qué trata tu ARG.</p>
+        <div class="hueco">Tu imagen: &lt;img src="img/portada.jpg" alt="Portada"&gt;</div>
+      </section>
+      <hr>
+      <section id="noticias">
+        <h2>Noticias</h2>
+        <h3>1 de marzo, 2005</h3>
+        <p>Escribe tu noticia aquí.</p>
+        <h3>15 de febrero, 2005</h3>
+        <p>Escribe otra noticia aquí.</p>
+      </section>
+      <hr>
+      <section id="personajes">
+        <h2>Personajes</h2>
+        <div class="personajes">
+          <div class="cuadro"><div class="hueco">Imagen 1</div><b>Nombre: ???</b><p>Descripción aquí.</p></div>
+          <div class="cuadro"><div class="hueco">Imagen 2</div><b>Nombre: ???</b><p>Descripción aquí.</p></div>
+          <div class="cuadro"><div class="hueco">Imagen 3</div><b>Nombre: ???</b><p>Descripción aquí.</p></div>
+          <div class="cuadro"><div class="hueco">Imagen 4</div><b>Nombre: ???</b><p>Descripción aquí.</p></div>
+          <div class="cuadro"><div class="hueco">Imagen 5</div><b>Nombre: ???</b><p>Descripción aquí.</p></div>
+          <div class="cuadro"><div class="hueco">Imagen 6</div><b>Nombre: ???</b><p>Descripción aquí.</p></div>
+          <div class="cuadro"><div class="hueco">Imagen 7</div><b>Nombre: ???</b><p>Descripción aquí.</p></div>
+          <div class="cuadro"><div class="hueco">Imagen 8</div><b>Nombre: ???</b><p>Descripción aquí.</p></div>
+          <div class="cuadro"><div class="hueco">Imagen 9</div><b>Nombre: ???</b><p>Descripción aquí.</p></div>
+          <div class="cuadro"><div class="hueco">Imagen 10</div><b>Nombre: ???</b><p>Descripción aquí.</p></div>
+          <div class="cuadro"><div class="hueco">Imagen 11</div><b>Nombre: ???</b><p>Descripción aquí.</p></div>
+          <div class="cuadro"><div class="hueco">Imagen 12</div><b>Nombre: ???</b><p>Descripción aquí.</p></div>
+          <div class="cuadro"><div class="hueco">Imagen 13</div><b>Nombre: ???</b><p>Descripción aquí.</p></div>
+          <div class="cuadro"><div class="hueco">Imagen 14</div><b>Nombre: ???</b><p>Descripción aquí.</p></div>
+          <div class="cuadro"><div class="hueco">Imagen 15</div><b>Nombre: ???</b><p>Descripción aquí.</p></div>
+        </div>
+      </section>
+      <hr>
+      <section id="videos">
+        <h2>Videos</h2>
+        <div class="hueco">Tu video: &lt;video src="videos/video1.mp4" controls&gt;&lt;/video&gt;</div>
+      </section>
+      <hr>
+      <section id="puntos">
+        <h2>...</h2>
+        <p>...</p>
+      </section>
+    </main>
+  </div>
 
-<div class="win"><div class="bar"><span>[Nombre 3] - Artículo</span><span>_ □ ✕</span></div><div class="body"><div class="tabs"><b>Artículo</b> &nbsp; Discusión &nbsp;|&nbsp; Leer &nbsp; Editar &nbsp; Ver historial</div><h1>[Nombre 3]</h1><div class="sub">De FernanUniverse, la enciclopedia libre.</div><br><table class="infobox"><tr><th colspan="2">[Nombre 3]</th></tr><tr><td colspan="2" style="padding:0"><div class="foto">[ foto ]</div></td></tr><tr><td><b>Nombre</b></td><td>[escribe aquí]</td></tr><tr><td><b>Alias</b></td><td>[escribe aquí]</td></tr><tr><td><b>Estado</b></td><td>[escribe aquí]</td></tr><tr><td><b>Conocido por</b></td><td>[escribe aquí]</td></tr><tr><td><b>Primera aparición</b></td><td>[escribe aquí]</td></tr></table><p><b>[Nombre 3]</b> [escribe aquí la introducción].</p><p>[Segundo párrafo.]</p><div class="toc"><b>Contenido</b><ol><li>[Sección]</li><li>[Sección]</li><li>[Sección]</li></ol></div><div style="clear:both"></div></div></div>
-
-<div class="win"><div class="bar"><span>[Nombre 4] - Artículo</span><span>_ □ ✕</span></div><div class="body"><div class="tabs"><b>Artículo</b> &nbsp; Discusión &nbsp;|&nbsp; Leer &nbsp; Editar &nbsp; Ver historial</div><h1>[Nombre 4]</h1><div class="sub">De FernanUniverse, la enciclopedia libre.</div><br><table class="infobox"><tr><th colspan="2">[Nombre 4]</th></tr><tr><td colspan="2" style="padding:0"><div class="foto">[ foto ]</div></td></tr><tr><td><b>Nombre</b></td><td>[escribe aquí]</td></tr><tr><td><b>Alias</b></td><td>[escribe aquí]</td></tr><tr><td><b>Estado</b></td><td>[escribe aquí]</td></tr><tr><td><b>Conocido por</b></td><td>[escribe aquí]</td></tr><tr><td><b>Primera aparición</b></td><td>[escribe aquí]</td></tr></table><p><b>[Nombre 4]</b> [escribe aquí la introducción].</p><p>[Segundo párrafo.]</p><div class="toc"><b>Contenido</b><ol><li>[Sección]</li><li>[Sección]</li><li>[Sección]</li></ol></div><div style="clear:both"></div></div></div>
-
-<div class="win"><div class="bar"><span>[Nombre 5] - Artículo</span><span>_ □ ✕</span></div><div class="body"><div class="tabs"><b>Artículo</b> &nbsp; Discusión &nbsp;|&nbsp; Leer &nbsp; Editar &nbsp; Ver historial</div><h1>[Nombre 5]</h1><div class="sub">De FernanUniverse, la enciclopedia libre.</div><br><table class="infobox"><tr><th colspan="2">[Nombre 5]</th></tr><tr><td colspan="2" style="padding:0"><div class="foto">[ foto ]</div></td></tr><tr><td><b>Nombre</b></td><td>[escribe aquí]</td></tr><tr><td><b>Alias</b></td><td>[escribe aquí]</td></tr><tr><td><b>Estado</b></td><td>[escribe aquí]</td></tr><tr><td><b>Conocido por</b></td><td>[escribe aquí]</td></tr><tr><td><b>Primera aparición</b></td><td>[escribe aquí]</td></tr></table><p><b>[Nombre 5]</b> [escribe aquí la introducción].</p><p>[Segundo párrafo.]</p><div class="toc"><b>Contenido</b><ol><li>[Sección]</li><li>[Sección]</li><li>[Sección]</li></ol></div><div style="clear:both"></div></div></div>
-
-<div class="win"><div class="bar"><span>[Nombre 6] - Artículo</span><span>_ □ ✕</span></div><div class="body"><div class="tabs"><b>Artículo</b> &nbsp; Discusión &nbsp;|&nbsp; Leer &nbsp; Editar &nbsp; Ver historial</div><h1>[Nombre 6]</h1><div class="sub">De FernanUniverse, la enciclopedia libre.</div><br><table class="infobox"><tr><th colspan="2">[Nombre 6]</th></tr><tr><td colspan="2" style="padding:0"><div class="foto">[ foto ]</div></td></tr><tr><td><b>Nombre</b></td><td>[escribe aquí]</td></tr><tr><td><b>Alias</b></td><td>[escribe aquí]</td></tr><tr><td><b>Estado</b></td><td>[escribe aquí]</td></tr><tr><td><b>Conocido por</b></td><td>[escribe aquí]</td></tr><tr><td><b>Primera aparición</b></td><td>[escribe aquí]</td></tr></table><p><b>[Nombre 6]</b> [escribe aquí la introducción].</p><p>[Segundo párrafo.]</p><div class="toc"><b>Contenido</b><ol><li>[Sección]</li><li>[Sección]</li><li>[Sección]</li></ol></div><div style="clear:both"></div></div></div>
-
-<div class="win"><div class="bar"><span>[Nombre 7] - Artículo</span><span>_ □ ✕</span></div><div class="body"><div class="tabs"><b>Artículo</b> &nbsp; Discusión &nbsp;|&nbsp; Leer &nbsp; Editar &nbsp; Ver historial</div><h1>[Nombre 7]</h1><div class="sub">De FernanUniverse, la enciclopedia libre.</div><br><table class="infobox"><tr><th colspan="2">[Nombre 7]</th></tr><tr><td colspan="2" style="padding:0"><div class="foto">[ foto ]</div></td></tr><tr><td><b>Nombre</b></td><td>[escribe aquí]</td></tr><tr><td><b>Alias</b></td><td>[escribe aquí]</td></tr><tr><td><b>Estado</b></td><td>[escribe aquí]</td></tr><tr><td><b>Conocido por</b></td><td>[escribe aquí]</td></tr><tr><td><b>Primera aparición</b></td><td>[escribe aquí]</td></tr></table><p><b>[Nombre 7]</b> [escribe aquí la introducción].</p><p>[Segundo párrafo.]</p><div class="toc"><b>Contenido</b><ol><li>[Sección]</li><li>[Sección]</li><li>[Sección]</li></ol></div><div style="clear:both"></div></div></div>
-
-<div class="win"><div class="bar"><span>[Nombre 8] - Artículo</span><span>_ □ ✕</span></div><div class="body"><div class="tabs"><b>Artículo</b> &nbsp; Discusión &nbsp;|&nbsp; Leer &nbsp; Editar &nbsp; Ver historial</div><h1>[Nombre 8]</h1><div class="sub">De FernanUniverse, la enciclopedia libre.</div><br><table class="infobox"><tr><th colspan="2">[Nombre 8]</th></tr><tr><td colspan="2" style="padding:0"><div class="foto">[ foto ]</div></td></tr><tr><td><b>Nombre</b></td><td>[escribe aquí]</td></tr><tr><td><b>Alias</b></td><td>[escribe aquí]</td></tr><tr><td><b>Estado</b></td><td>[escribe aquí]</td></tr><tr><td><b>Conocido por</b></td><td>[escribe aquí]</td></tr><tr><td><b>Primera aparición</b></td><td>[escribe aquí]</td></tr></table><p><b>[Nombre 8]</b> [escribe aquí la introducción].</p><p>[Segundo párrafo.]</p><div class="toc"><b>Contenido</b><ol><li>[Sección]</li><li>[Sección]</li><li>[Sección]</li></ol></div><div style="clear:both"></div></div></div>
-
-<div class="win"><div class="bar"><span>[Nombre 9] - Artículo</span><span>_ □ ✕</span></div><div class="body"><div class="tabs"><b>Artículo</b> &nbsp; Discusión &nbsp;|&nbsp; Leer &nbsp; Editar &nbsp; Ver historial</div><h1>[Nombre 9]</h1><div class="sub">De FernanUniverse, la enciclopedia libre.</div><br><table class="infobox"><tr><th colspan="2">[Nombre 9]</th></tr><tr><td colspan="2" style="padding:0"><div class="foto">[ foto ]</div></td></tr><tr><td><b>Nombre</b></td><td>[escribe aquí]</td></tr><tr><td><b>Alias</b></td><td>[escribe aquí]</td></tr><tr><td><b>Estado</b></td><td>[escribe aquí]</td></tr><tr><td><b>Conocido por</b></td><td>[escribe aquí]</td></tr><tr><td><b>Primera aparición</b></td><td>[escribe aquí]</td></tr></table><p><b>[Nombre 9]</b> [escribe aquí la introducción].</p><p>[Segundo párrafo.]</p><div class="toc"><b>Contenido</b><ol><li>[Sección]</li><li>[Sección]</li><li>[Sección]</li></ol></div><div style="clear:both"></div></div></div>
-
-<div class="win"><div class="bar"><span>[Nombre 10] - Artículo</span><span>_ □ ✕</span></div><div class="body"><div class="tabs"><b>Artículo</b> &nbsp; Discusión &nbsp;|&nbsp; Leer &nbsp; Editar &nbsp; Ver historial</div><h1>[Nombre 10]</h1><div class="sub">De FernanUniverse, la enciclopedia libre.</div><br><table class="infobox"><tr><th colspan="2">[Nombre 10]</th></tr><tr><td colspan="2" style="padding:0"><div class="foto">[ foto ]</div></td></tr><tr><td><b>Nombre</b></td><td>[escribe aquí]</td></tr><tr><td><b>Alias</b></td><td>[escribe aquí]</td></tr><tr><td><b>Estado</b></td><td>[escribe aquí]</td></tr><tr><td><b>Conocido por</b></td><td>[escribe aquí]</td></tr><tr><td><b>Primera aparición</b></td><td>[escribe aquí]</td></tr></table><p><b>[Nombre 10]</b> [escribe aquí la introducción].</p><p>[Segundo párrafo.]</p><div class="toc"><b>Contenido</b><ol><li>[Sección]</li><li>[Sección]</li><li>[Sección]</li></ol></div><div style="clear:both"></div></div></div>
-
-<div class="win"><div class="bar"><span>[Nombre 11] - Artículo</span><span>_ □ ✕</span></div><div class="body"><div class="tabs"><b>Artículo</b> &nbsp; Discusión &nbsp;|&nbsp; Leer &nbsp; Editar &nbsp; Ver historial</div><h1>[Nombre 11]</h1><div class="sub">De FernanUniverse, la enciclopedia libre.</div><br><table class="infobox"><tr><th colspan="2">[Nombre 11]</th></tr><tr><td colspan="2" style="padding:0"><div class="foto">[ foto ]</div></td></tr><tr><td><b>Nombre</b></td><td>[escribe aquí]</td></tr><tr><td><b>Alias</b></td><td>[escribe aquí]</td></tr><tr><td><b>Estado</b></td><td>[escribe aquí]</td></tr><tr><td><b>Conocido por</b></td><td>[escribe aquí]</td></tr><tr><td><b>Primera aparición</b></td><td>[escribe aquí]</td></tr></table><p><b>[Nombre 11]</b> [escribe aquí la introducción].</p><p>[Segundo párrafo.]</p><div class="toc"><b>Contenido</b><ol><li>[Sección]</li><li>[Sección]</li><li>[Sección]</li></ol></div><div style="clear:both"></div></div></div>
-
-<div class="win"><div class="bar"><span>[Nombre 12] - Artículo</span><span>_ □ ✕</span></div><div class="body"><div class="tabs"><b>Artículo</b> &nbsp; Discusión &nbsp;|&nbsp; Leer &nbsp; Editar &nbsp; Ver historial</div><h1>[Nombre 12]</h1><div class="sub">De FernanUniverse, la enciclopedia libre.</div><br><table class="infobox"><tr><th colspan="2">[Nombre 12]</th></tr><tr><td colspan="2" style="padding:0"><div class="foto">[ foto ]</div></td></tr><tr><td><b>Nombre</b></td><td>[escribe aquí]</td></tr><tr><td><b>Alias</b></td><td>[escribe aquí]</td></tr><tr><td><b>Estado</b></td><td>[escribe aquí]</td></tr><tr><td><b>Conocido por</b></td><td>[escribe aquí]</td></tr><tr><td><b>Primera aparición</b></td><td>[escribe aquí]</td></tr></table><p><b>[Nombre 12]</b> [escribe aquí la introducción].</p><p>[Segundo párrafo.]</p><div class="toc"><b>Contenido</b><ol><li>[Sección]</li><li>[Sección]</li><li>[Sección]</li></ol></div><div style="clear:both"></div></div></div>
-
-<div class="win"><div class="bar"><span>[Nombre 13] - Artículo</span><span>_ □ ✕</span></div><div class="body"><div class="tabs"><b>Artículo</b> &nbsp; Discusión &nbsp;|&nbsp; Leer &nbsp; Editar &nbsp; Ver historial</div><h1>[Nombre 13]</h1><div class="sub">De FernanUniverse, la enciclopedia libre.</div><br><table class="infobox"><tr><th colspan="2">[Nombre 13]</th></tr><tr><td colspan="2" style="padding:0"><div class="foto">[ foto ]</div></td></tr><tr><td><b>Nombre</b></td><td>[escribe aquí]</td></tr><tr><td><b>Alias</b></td><td>[escribe aquí]</td></tr><tr><td><b>Estado</b></td><td>[escribe aquí]</td></tr><tr><td><b>Conocido por</b></td><td>[escribe aquí]</td></tr><tr><td><b>Primera aparición</b></td><td>[escribe aquí]</td></tr></table><p><b>[Nombre 13]</b> [escribe aquí la introducción].</p><p>[Segundo párrafo.]</p><div class="toc"><b>Contenido</b><ol><li>[Sección]</li><li>[Sección]</li><li>[Sección]</li></ol></div><div style="clear:both"></div></div></div>
-
-<div class="win"><div class="bar"><span>[Nombre 14] - Artículo</span><span>_ □ ✕</span></div><div class="body"><div class="tabs"><b>Artículo</b> &nbsp; Discusión &nbsp;|&nbsp; Leer &nbsp; Editar &nbsp; Ver historial</div><h1>[Nombre 14]</h1><div class="sub">De FernanUniverse, la enciclopedia libre.</div><br><table class="infobox"><tr><th colspan="2">[Nombre 14]</th></tr><tr><td colspan="2" style="padding:0"><div class="foto">[ foto ]</div></td></tr><tr><td><b>Nombre</b></td><td>[escribe aquí]</td></tr><tr><td><b>Alias</b></td><td>[escribe aquí]</td></tr><tr><td><b>Estado</b></td><td>[escribe aquí]</td></tr><tr><td><b>Conocido por</b></td><td>[escribe aquí]</td></tr><tr><td><b>Primera aparición</b></td><td>[escribe aquí]</td></tr></table><p><b>[Nombre 14]</b> [escribe aquí la introducción].</p><p>[Segundo párrafo.]</p><div class="toc"><b>Contenido</b><ol><li>[Sección]</li><li>[Sección]</li><li>[Sección]</li></ol></div><div style="clear:both"></div></div></div>
-
-<div class="win"><div class="bar"><span>[Nombre 15] - Artículo</span><span>_ □ ✕</span></div><div class="body"><div class="tabs"><b>Artículo</b> &nbsp; Discusión &nbsp;|&nbsp; Leer &nbsp; Editar &nbsp; Ver historial</div><h1>[Nombre 15]</h1><div class="sub">De FernanUniverse, la enciclopedia libre.</div><br><table class="infobox"><tr><th colspan="2">[Nombre 15]</th></tr><tr><td colspan="2" style="padding:0"><div class="foto">[ foto ]</div></td></tr><tr><td><b>Nombre</b></td><td>[escribe aquí]</td></tr><tr><td><b>Alias</b></td><td>[escribe aquí]</td></tr><tr><td><b>Estado</b></td><td>[escribe aquí]</td></tr><tr><td><b>Conocido por</b></td><td>[escribe aquí]</td></tr><tr><td><b>Primera aparición</b></td><td>[escribe aquí]</td></tr></table><p><b>[Nombre 15]</b> [escribe aquí la introducción].</p><p>[Segundo párrafo.]</p><div class="toc"><b>Contenido</b><ol><li>[Sección]</li><li>[Sección]</li><li>[Sección]</li></ol></div><div style="clear:both"></div></div></div>
-
+  <footer>© 2003 - 2005 Nombre de tu wiki<br>Todos los derechos reservados</footer>
 </div>
 </body>
 </html>
