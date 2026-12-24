@@ -74,25 +74,13 @@ radial-gradient(1.8px 1.8px at 190px 150px,#fff 50%,transparent 51%);
 background-size:220px 230px,240px 260px,200px 210px,260px 280px,230px 240px;
                 }
   /* que no se apriete en modo computador en telefono */
-.todo{max-width:780px}
-nav{width:175px;padding:12px}
-.barra span:first-child{width:175px}
-nav a{font-size:17px}
-main{padding:12px 16px}
-.personajes{grid-template-columns:repeat(3,1fr);gap:9px}
-.cuadro{padding:8px}
-.cuadro .hueco{padding:30px 4px}
-h2{font-size:38px}
-header{padding:22px 10px}
-  @media(max-width:500px){
-    body{font-size:14px;padding:5px}
-    nav{width:28%;padding:6px;overflow-wrap:anywhere}
-    nav a{font-size:14px;margin-bottom:14px}
-    .barra span:first-child{width:28%}
-    main{height:70vh;padding:10px}
-    h2{font-size:34px}
-    .personajes{grid-template-columns:1fr}
-  }
+.personajes{grid-template-columns:repeat(1,1fr);gap:9px}
+.cuadro .hueco{padding:60px 4px}
+@media (max-width:500px){
+.cuerpo{flex-direction:column}
+nav{width:auto}
+.barra span:first-child{display:none}
+                      }
 </style>
 </head>
 <body>
