@@ -3,103 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
 <title>Fernan - FernanUniverse</title>
 <style>
-body{margin:0;background:#5a6b7a url('https://www.transparenttextures.com/patterns/stardust.png');font-family:Arial,sans-serif;color:#202122}
+:root{color-scheme:light only}
+*{box-sizing:border-box}
+body{
+margin:0;padding:18px 10px 70px;
+font-family:Tahoma,Verdana,Arial,sans-serif;color:#202122;
+background:
+radial-gradient(ellipse 220px 70px at 15% 4%,#fff 60%,transparent 61%),
+radial-gradient(ellipse 300px 90px at 82% 3%,#fff 60%,transparent 61%),
+radial-gradient(ellipse 260px 80px at 65% 12%,#ffffffdd 60%,transparent 61%),
+radial-gradient(ellipse 200px 65px at 8% 18%,#ffffffaa 60%,transparent 61%),
+radial-gradient(circle 14px at 12% 52%,#7a0000 98%,transparent),
+radial-gradient(circle 6px at 15% 53%,#8b0000 98%,transparent),
+radial-gradient(circle 9px at 88% 56%,#660000 98%,transparent),
+radial-gradient(ellipse 55px 28px at 92% 63%,#5c0000cc 60%,transparent 61%),
+radial-gradient(circle 18px at 6% 68%,#7a0000 98%,transparent),
+radial-gradient(circle 7px at 10% 70%,#990000 98%,transparent),
+radial-gradient(ellipse 80px 36px at 85% 76%,#4d0000dd 60%,transparent 61%),
+radial-gradient(circle 24px at 14% 84%,#660000 98%,transparent),
+radial-gradient(circle 10px at 19% 86%,#8b0000 98%,transparent),
+radial-gradient(ellipse 110px 48px at 88% 92%,#3d0000 60%,transparent 61%),
+radial-gradient(circle 30px at 8% 97%,#4d0000 98%,transparent),
+linear-gradient(#2f7fd0 0%,#6db3e8 14%,#a8d4f0 26%,#cfd8e6 38%,#8a7f95 50%,#5e3542 62%,#4a0d12 74%,#2b0205 86%,#0a0000 94%,#000 100%);
+min-height:100vh;
+}
 a{color:#0645ad;text-decoration:none}
 a:hover{text-decoration:underline}
-.top{background:#000;color:#0f0;font-family:Courier New,monospace;text-align:center;padding:6px;font-size:13px}
-.layout{display:flex;max-width:1100px;margin:0 auto;background:#f6f6f6;min-height:100vh}
-.side{width:160px;padding:15px 10px;font-size:13px;border-right:1px solid #a7d7f9;background:#f6f6f6}
-.side b{font-family:Georgia,serif}
-.side hr{border:0;border-top:1px solid #ccc}
-.main{flex:1;background:#fff;padding:20px 28px;border-left:1px solid #a7d7f9}
-.tabs{font-size:13px;border-bottom:1px solid #a7d7f9;padding-bottom:5px;margin-bottom:10px}
-h1{font-family:Georgia,serif;font-weight:normal;font-size:32px;border-bottom:1px solid #a2a9b1;padding-bottom:6px;margin:5px 0}
-.sub{font-size:13px;color:#54595d;margin-bottom:15px}
-h2{font-family:Georgia,serif;font-weight:normal;border-bottom:1px solid #a2a9b1;font-size:22px;margin-top:28px}
-p{font-size:15px;line-height:1.6}
-.infobox{float:right;width:250px;background:#f8f9fa;border:1px solid #a2a9b1;font-size:13px;margin:0 0 15px 20px}
+.wrap{max-width:980px;margin:0 auto}
+.win{background:#fff;border:2px outset #d4d0c8;box-shadow:4px 4px 0 rgba(0,0,0,.35);margin-bottom:18px}
+.win:nth-child(4){background:#fdf6f6}
+.win:nth-child(5){background:#f3e2e2;border-color:#8a6a6a}
+.win:nth-child(6){background:#2a1214;color:#e8d8d8;border-color:#5c1a1a}
+.win:nth-child(6) h2{border-color:#7a2a2a}
+.win:nth-child(6) a{color:#ff9a9a}
+.bar{background:linear-gradient(90deg,#0058e6,#3a93ff 60%,#0058e6);color:#fff;font-weight:bold;font-size:13px;padding:6px 10px;display:flex;justify-content:space-between}
+.win:nth-child(5) .bar{background:linear-gradient(90deg,#6b1a2a,#a03a4a,#6b1a2a)}
+.win:nth-child(6) .bar{background:linear-gradient(90deg,#2b0000,#660000,#2b0000)}
+.body{padding:18px 22px}
+.tabs{font-size:13px;border-bottom:1px solid #a7d7f9;padding-bottom:6px}
+h1{font-family:Georgia,serif;font-weight:normal;font-size:34px;margin:10px 0 4px;border-bottom:1px solid #a2a9b1;padding-bottom:6px}
+.sub{font-size:13px;color:#54595d}
+h2{font-family:Georgia,serif;font-weight:normal;font-size:23px;margin:0 0 10px;border-bottom:1px solid #a2a9b1;padding-bottom:4px}
+p,li{font-size:15px;line-height:1.65}
+.infobox{float:right;width:255px;background:#f8f9fa;border:1px solid #a2a9b1;font-size:13px;margin:4px 0 14px 20px;border-collapse:collapse}
 .infobox th{background:#b8d4f0;padding:8px;font-size:16px}
 .infobox td{padding:6px 8px;border-top:1px solid #eaecf0;vertical-align:top}
-.infobox img{width:100%;display:block}
-.toc{background:#f8f9fa;border:1px solid #a2a9b1;display:inline-block;padding:12px 25px 12px 15px;font-size:14px}
-.warn{background:#fff3cd;border:2px dashed red;padding:10px;font-family:Courier New,monospace;font-size:13px;margin:15px 0}
-.old{text-align:center;font-family:Courier New,monospace;font-size:12px;color:#555;border-top:1px solid #ccc;margin-top:40px;padding-top:15px}
-.counter{background:#000;color:#0f0;display:inline-block;padding:3px 10px;letter-spacing:3px}
-@media(max-width:700px){.side{display:none}.infobox{float:none;width:100%;margin:0 0 15px 0}.main{padding:15px}}
-</style>
-</head>
-<body>
-<div class="top">*** BIENVENIDO A FERNANUNIVERSE *** NO CIERRES ESTA PESTAÑA *** CURLY ESTA MIRANDO ***</div>
-<div class="layout">
-<div class="side">
-<b>FernanUniverse</b><hr>
-<a href="#">Portada</a><br><br>
-<a href="#">Fernan</a><br>
-<a href="#">Curly</a><br>
-<a href="#">El Club de Fans</a><br>
-<a href="#">Incidentes</a><br>
-<a href="#">Galería</a><br><hr>
-<b>Herramientas</b><br><br>
-<a href="#">Páginas especiales</a><br>
-<a href="#">Cambios recientes</a><br>
-<a href="#">Página aleatoria</a><br><hr>
-<img src="https://blob.gifcities.org/gifcities/3H4K2J5M6N7P8Q9R0S1T2U3V4W5X6Y7Z.gif" width="100">
-<p>🚧 En construcción desde 2004 🚧</p>
-</div>
-
-<div class="main">
-<div class="tabs"><b>Artículo</b> &nbsp; Discusión &nbsp;&nbsp;|&nbsp;&nbsp; Leer &nbsp; Editar &nbsp; Ver historial</div>
-<h1>Fernan</h1>
-<div class="sub">De FernanUniverse, la enciclopedia libre que Curly no te deja editar.</div>
-
-<table class="infobox">
-<tr><th colspan="2">Fernan</th></tr>
-<tr><td colspan="2"><img src="https://via.placeholder.com/250x250/0000ff/ffff00?text=FERNAN"></td></tr>
-<tr><td><b>Nombre</b></td><td>Fernan</td></tr>
-<tr><td><b>Alias</b></td><td>El del Club de Fans</td></tr>
-<tr><td><b>Estado</b></td><td>Activo (?)</td></tr>
-<tr><td><b>Conocido por</b></td><td>Curly</td></tr>
-<tr><td><b>Última vez visto</b></td><td>[REDACTADO]</td></tr>
-</table>
-
-<p><b>Fernan</b> es el protagonista de <a href="#">FernanUniverse</a> y fundador de <a href="#">El Club de Fans</a>. Es conocido principalmente por su relación con <a href="#">Curly</a>, una entidad cuya naturaleza sigue siendo objeto de debate entre los editores de esta wiki.<sup>[1]</sup></p>
-
-<div class="warn">⚠️ AVISO: Este artículo fue editado 47 veces el 24 de diciembre. La mayoría de ediciones no fueron hechas por una cuenta registrada.</div>
-
-<div class="toc"><b>Contenido</b><ol>
-<li><a href="#bio">Biografía</a></li>
-<li><a href="#curly">Relación con Curly</a></li>
-<li><a href="#incidentes">Incidentes</a></li>
-<li><a href="#refs">Referencias</a></li>
-</ol></div>
-
-<h2 id="bio">Biografía</h2>
-<p>Poco se sabe de la vida de Fernan antes de la creación del Club. Los primeros registros datan de una página personal alojada en GeoCities, recuperada parcialmente en 2026.</p>
-<p>Según testigos, Fernan no creó a Curly. Curly ya estaba ahí.</p>
-
-<h2 id="curly">Relación con Curly</h2>
-<p>Curly aparece en fotografías, comentarios y ediciones anónimas relacionadas con Fernan. Nunca ha sido fotografiado directamente.</p>
-<p><i>Véase también: <a href="#">No mires detrás de ti</a></i></p>
-
-<h2 id="incidentes">Incidentes</h2>
-<p>Esta sección está incompleta. Puedes ayudar expandiéndola, si te atreves.</p>
-<ul>
-<li>El incidente del contador de visitas</li>
-<li>La edición de las 3:33 a. m.</li>
-<li>El README que nadie escribió</li>
-</ul>
-
-<h2 id="refs">Referencias</h2>
-<p style="font-size:13px">1. ↑ Archivo recuperado de GeoCities, 2004.<br>2. ↑ "Él me dijo que no lo subiera", testimonio anónimo.</p>
-
-<div class="old">
-Eres el visitante número<br><span class="counter">000666</span><br><br>
-⭐ Firma mi libro de visitas ⭐ &nbsp;|&nbsp; Mejor visto en Internet Explorer 6<br>
-Última edición: hace 3 minutos por 189.XXX.XXX.XXX
-</div>
-</div>
-</div>
-</body>
-</html>
+.foto{height:230px;background:linear-gradient(#87bfe8,#eaf6ff);display:flex;align-items:center;justify-content:center;color:#335;font-family:Georgia,serif;font-size:20px;text-align:center;padding:10px}
+.toc{background:#f8f9fa;border:1px
