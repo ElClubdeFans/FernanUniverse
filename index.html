@@ -47,6 +47,21 @@
     .personajes{grid-template-columns:repeat(2,1fr)}
     nav{width:160px}.barra span:first-child{width:160px}
   }
+  /* tu imagen en vez del degradado azul */
+header{
+background:url('encabezado.png') center center / cover no-repeat;
+}
+/* estrellas mas grandes y visibles */
+body{
+padding:14px 8px;
+background-image:
+radial-gradient(2.5px 2.5px at 20px 30px,#fff 50%,transparent 51%),
+radial-gradient(2px 2px at 90px 120px,#fff 50%,transparent 51%),
+radial-gradient(1.8px 1.8px at 150px 60px,#ddd 50%,transparent 51%),
+radial-gradient(2.2px 2.2px at 60px 200px,#fff 50%,transparent 51%),
+radial-gradient(1.6px 1.6px at 180px 160px,#bbb 50%,transparent 51%);
+background-size:190px 240px,230px 260px,170px 250px,210px 300px,260px 220px;
+                }
   @media(max-width:500px){
     body{font-size:14px;padding:5px}
     nav{width:28%;padding:6px;overflow-wrap:anywhere}
