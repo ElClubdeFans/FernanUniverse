@@ -3,72 +3,166 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Minijuegos</title>
+<title>Minijuegos - Fernan Universe</title>
 <style>
-body{background:#000;color:#fff;font-family:Verdana;margin:0;
-background-image:radial-gradient(#fff 1px,transparent 1px);background-size:60px 60px}
-.todo{max-width:900px;margin:auto;background:rgba(17,17,17,.95);border:3px ridge #998f30}
-header{text-align:center;padding:20px;background:#1a0033}
-header h1{color:#ffe36a;margin:0;font-size:42px}
-.menu{background:#222;text-align:center;padding:8px}
-.menu a{color:#f90;margin:0 12px;text-decoration:none;font-weight:bold}
-main{padding:16px}
-h2{color:#ffe36a}
-.juegos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.tarjeta{background:#222;border:2px ridge #998f30;color:#fff;
-text-decoration:none;text-align:center;padding:10px}
-.tarjeta:hover{border-color:#ffe36a;background:#2b2b2b}
-.portada{background:#5c94fc;height:110px;display:flex;align-items:center;
-justify-content:center;font-size:44px;border:2px solid #000}
-.tarjeta b{display:block;color:#ffe36a;margin:8px 0 3px}
-.tarjeta small{color:#bbb}
-.anuncio{border:2px dashed #f90;color:#f90;text-align:center;
-padding:28px 10px;margin:18px 0;font-style:italic;background:#1a1200}
-footer{text-align:center;color:#888;padding:16px;font-size:13px}
-@media(max-width:600px){.juegos{grid-template-columns:repeat(2,1fr)}}
+*{box-sizing:border-box}
+body{background:#0d0000;color:#eee;font-family:Verdana;margin:0;font-size:14px;
+background-image:radial-gradient(#5a0000 1px,transparent 1px);background-size:46px 46px}
+.todo{max-width:1000px;margin:auto;background:#160404;
+border-left:3px ridge #8a6d1f;border-right:3px ridge #8a6d1f;min-height:100vh}
+a{color:#ffd23f}
+/* ===== PC: estilo propio viejo ===== */
+header{background:linear-gradient(#3d0000,#160404);padding:22px 18px 14px;
+display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;
+border-bottom:4px ridge #8a6d1f}
+.logo{color:#ffd23f;font-size:48px;font-weight:bold;letter-spacing:-2px;line-height:.9;
+text-shadow:3px 3px 0 #7a0d0d}
+.logo small{display:block;color:#ff8c42;font-size:12px;letter-spacing:4px;margin-top:6px}
+.mascota{font-size:58px}
+.login{background:#000;color:#ff8c42;padding:10px;font-size:12px;border:2px ridge #8a6d1f}
+.login input{background:#220606;color:#fff;border:1px solid #8a6d1f;width:105px}
+.barra{background:linear-gradient(#8a0f0f,#4d0000);display:flex;flex-wrap:wrap;
+border-bottom:3px ridge #8a6d1f}
+.barra a{flex:1;text-align:center;color:#ffd23f;font-weight:bold;text-decoration:none;
+padding:11px 4px;border-right:1px solid #2b0000;white-space:nowrap}
+.barra a:hover{background:#ffd23f;color:#4d0000}
+.cuerpo{display:flex;gap:14px;padding:14px}
+aside{width:205px;flex-shrink:0}
+.cajita{border:2px ridge #8a6d1f;background:#220606;margin-bottom:14px}
+.cajita h3{background:#000;color:#ffd23f;margin:0;padding:7px;font-size:13px}
+.cajita ol{margin:8px 0;padding-left:28px}
+.cajita li{margin:6px 0}
+.cajita a{color:#7df9ff;text-decoration:none}
+.anuncio{border:2px dashed #ff8c42;color:#ff8c42;text-align:center;
+padding:42px 8px;font-style:italic;background:#1d0d00}
+main{flex:1}
+main h2{color:#ffd23f;text-align:center;font-size:16px;margin:4px 0 14px}
+.juegos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.juego{display:flex;gap:10px;text-decoration:none;color:#eee;padding:6px}
+.juego:hover{background:#2b0606;outline:1px solid #8a6d1f}
+.mini{width:66px;height:66px;flex-shrink:0;background:linear-gradient(#7a0d0d,#2b0000);
+border:2px ridge #8a6d1f;display:flex;align-items:center;justify-content:center;font-size:36px}
+.juego b{color:#ffd23f;text-transform:uppercase}
+.juego p{margin:3px 0;font-size:13px;color:#ccc}
+footer{text-align:center;color:#997;padding:18px;font-size:12px}
+/* ===== elementos solo celular ===== */
+.solo-movil{display:none}
+/* ===== CELULAR: estilo propio moderno ===== */
+@media(max-width:700px){
+header,.barra,aside{display:none}
+.todo{border:none;background:#120202}
+.solo-movil{display:flex}
+.barra-movil{background:#000;align-items:center;justify-content:space-between;
+padding:10px 14px;font-size:24px;position:sticky;top:0;z-index:10;
+border-bottom:3px solid #8a0f0f}
+.logo-movil{color:#ffd23f;font-weight:bold;font-size:28px;letter-spacing:-1px}
+.logo-movil span{color:#e52521}
+.login-movil{color:#ff8c42;font-size:16px;font-weight:bold}
+.menu-movil summary{list-style:none;cursor:pointer;color:#ffd23f}
+.menu-movil div{position:absolute;left:0;top:54px;background:#000;
+border:2px solid #8a6d1f;padding:10px;z-index:9;min-width:200px}
+.menu-movil a{display:block;color:#ffd23f;text-decoration:none;
+padding:10px 6px;font-size:17px;border-bottom:1px solid #331111}
+.iconos-movil{background:#1d0505;justify-content:space-around;
+padding:11px;font-size:24px}
+.banner-movil{display:block;background:linear-gradient(135deg,#e52521,#4d0000);
+color:#ffd23f;text-align:center;text-decoration:none;font-weight:bold;
+font-size:29px;padding:36px 10px;margin:12px;border-radius:14px;
+border:2px solid #8a6d1f;text-shadow:2px 2px 0 #000}
+.banner-movil small{color:#fff;font-size:14px;letter-spacing:3px}
+.cuerpo{padding:0 12px 16px}
+main h2{background:#2b0606;color:#ffd23f;text-align:left;padding:11px 12px;
+border-radius:10px;font-size:19px;border-left:5px solid #e52521}
+.juegos{grid-template-columns:1fr 1fr;gap:11px}
+.juego{flex-direction:column;background:#220606;padding:0 0 9px;
+text-align:center;border-radius:12px;overflow:hidden;border:1px solid #552222}
+.mini{width:100%;height:96px;font-size:50px;border:none;
+background:linear-gradient(135deg,#7a0d0d,#1d0000)}
+.juego p{display:none}
+.juego b{display:block;padding:8px 4px 0;font-size:13px}
+}
 </style>
 </head>
 <body>
 <div class="todo">
-<header><h1>MINIJUEGOS</h1><p>juegos gratis en tu navegador!!</p></header>
-<div class="menu">
-<a href="../">Inicio</a><a href="./">Minijuegos</a><a href="#">Videos</a><a href="#">Comentarios</a>
+
+<!-- barra celular -->
+<div class="solo-movil barra-movil">
+<details class="menu-movil"><summary>☰</summary>
+<div>
+<a href="../">🏠 Inicio</a>
+<a href="./">🎮 Juegos</a>
+<a href="#">🎬 Videos</a>
+<a href="#">🎵 Audio</a>
+<a href="#">👥 Personajes</a>
+<a href="#">💬 Foros</a>
 </div>
+</details>
+<span class="logo-movil">FERNAN<span>!</span></span>
+<span class="login-movil">Login / Sign Up</span>
+<span>🔍</span>
+</div>
+<div class="solo-movil iconos-movil">
+<span>🎬</span><span>🎮</span><span>🎵</span><span>🎨</span><span>👥</span>
+</div>
+<a class="solo-movil banner-movil" href="super-chorizo-man.html">
+🌭 SUPER CHORIZO MAN<br><small>¡YA DISPONIBLE!</small>
+</a>
+
+<!-- encabezado PC -->
+<header>
+<div class="logo">MINIJUEGOS<small>FERNAN UNIVERSE</small></div>
+<div class="mascota">🌭</div>
+<div class="login">&gt; ¿No eres miembro? ¡REGÍSTRATE!<br>
+USUARIO: <input> CLAVE: <input type="password"></div>
+</header>
+<nav class="barra">
+<a href="./">🎮 JUEGOS</a><a href="#">🎬 VIDEOS</a><a href="#">🎵 AUDIO</a>
+<a href="#">👥 PERSONAJES</a><a href="#">⭐ COLECCIONES</a><a href="#">💬 FOROS</a>
+</nav>
+
+<div class="cuerpo">
+<aside>
+<div class="cajita">
+<h3>★ ÚLTIMOS LANZAMIENTOS</h3>
+<ol>
+<li><a href="super-chorizo-man.html">Super Chorizo Man</a></li>
+<li><a href="#">Fernan Moto</a></li>
+<li><a href="#">ChoriRitmo</a></li>
+<li><a href="#">My Curly</a></li>
+<li><a href="#">Fernan Dash</a></li>
+</ol>
+</div>
+<div class="anuncio">ANUNCIO<br><br>aquí tu dibujo<br>xddd<br><br>¡JUEGA GRATIS!</div>
+</aside>
+
 <main>
-<h2>.: Juegos destacados :.</h2>
+<h2>🎮 Juegos destacados</h2>
 <div class="juegos">
-<a class="tarjeta" href="super-chorizo-man.html">
-<div class="portada">🌭</div><b>Super Chorizo Man</b>
-<small>Plataformas ★★★★★</small></a>
+<a class="juego" href="super-chorizo-man.html"><div class="mini">🌭</div>
+<div><b>Super Chorizo Man</b><p>Corre, salta y junta monedas en esta parodia de los plataformeros de navegador.</p></div></a>
 
-<a class="tarjeta" href="#">
-<div class="portada">🏍️</div><b>Fernan Moto</b>
-<small>Próximamente</small></a>
+<a class="juego" href="#"><div class="mini">🏍️</div>
+<div><b>Fernan Moto</b><p>Fernan en moto recogiendo monedas como en los jueguitos de antes.</p></div></a>
 
-<a class="tarjeta" href="#">
-<div class="portada">🎵</div><b>ChoriRitmo</b>
-<small>Próximamente</small></a>
+<a class="juego" href="#"><div class="mini">🎵</div>
+<div><b>ChoriRitmo</b><p>Duelo de ritmo contra el Chorizo. No falles ni una flecha.</p></div></a>
 
-<a class="tarjeta" href="#">
-<div class="portada">🥊</div><b>Youtubers Kombat</b>
-<small>Próximamente</small></a>
+<a class="juego" href="#"><div class="mini">🥊</div>
+<div><b>Youtubers Kombat</b><p>Los youtubers se agarran a golpes. ¿Quién gana?</p></div></a>
 
-<a class="tarjeta" href="#">
-<div class="portada">🐾</div><b>My Curly</b>
-<small>Próximamente</small></a>
+<a class="juego" href="#"><div class="mini">🐾</div>
+<div><b>My Curly</b><p>Tu mascota virtual. Aliméntala, juega con ella, no la dejes morir.</p></div></a>
 
-<a class="tarjeta" href="#">
-<div class="portada">👁️</div><b>Terror: Decisiones</b>
-<small>Próximamente</small></a>
+<a class="juego" href="#"><div class="mini">👁️</div>
+<div><b>Terror: Decisiones</b><p>En primera persona. Cada click es una decisión. Elige mal y...</p></div></a>
 
-<a class="tarjeta" href="#">
-<div class="portada">🔺</div><b>Fernan Dash</b>
-<small>Próximamente</small></a>
+<a class="juego" href="#"><div class="mini">🔺</div>
+<div><b>Fernan Dash</b><p>Salta al ritmo y no te estrelles.</p></div></a>
 </div>
-
-<div class="anuncio">ANUNCIO<br>aquí va tu dibujo de anuncio xddd</div>
 </main>
-<footer>© tu página - hecho con dibujos propios</footer>
+</div>
+<footer>© Fernan Universe - juegos hechos con dibujos propios</footer>
 </div>
 </body>
 </html>
