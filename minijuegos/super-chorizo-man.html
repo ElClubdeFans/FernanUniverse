@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super Chorizo Man</title>
+<style>
+*{box-sizing:border-box}
+body{background:#0d0000;color:#eee;font-family:Verdana;margin:0;padding:12px;
+background-image:radial-gradient(#5a0000 1px,transparent 1px);background-size:46px 46px}
+.todo{max-width:980px;margin:auto}
+a{color:#ffd23f}
+h1{color:#ffd23f;text-shadow:3px 3px 0 #7a0d0d;margin:6px 0}
+.modos{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.modos b{color:#ff8c42}
+button{background:#220606;color:#ffd23f;border:2px ridge #8a6d1f;
+padding:9px 14px;font-family:Verdana;cursor:pointer}
+button.activo{background:#ffd23f;color:#4d0000;font-weight:bold}
+.fila{display:flex;gap:14px;align-items:flex-start}
+.ventana{flex:1;background:#000;border:4px ridge #8a6d1f;position:relative}
+.barra-ventana{background:linear-gradient(#8a0f0f,#4d0000);color:#ffd23f;
+padding:8px 10px;display:flex;justify-content:space-between;font-weight:bold}
+canvas{display:block;width:100%;height:auto;background:#5c94fc}
+.ventana:fullscreen{display:flex;flex-direction:column;justify-content:center}
+.inicio{position:absolute;inset:38px 0 0;background:rgba(20,0,0,.88);
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.inicio .grande{font-size:64px}
+.inicio button{font-size:26px;padding:14px 42px}
+aside{width:180px;flex-shrink:0}
+.anuncio{border:2px dashed #ff8c42;color:#ff8c42;text-align:center;
+padding:55px 8px;font-style:italic;background:#1d0d00;margin-bottom:14px}
+.cajita{border:2px ridge #8a6d1f;background:#220606;padding:12px;margin:14px 0}
+.cajita h3{color:#ffd23f;margin:0 0 10px}
+.tecla{min-width:130px;margin:4px}
+input,textarea{background:#160404;color:#fff;border:1px solid #8a6d1f;
+padding:9px;width:100%;margin:5px 0;font-family:Verdana}
+.comentario{border-bottom:1px solid #552222;padding:9px 0}
+.comentario b{color:#7df9ff}
+/* controles celular: fuera de la ventana */
+.controles-cel{display:none;justify-content:space-between;align-items:center;
+gap:14px;margin-top:12px;user-select:none}
+body.celular .controles-cel{display:flex}
+body.celular .solo-pc{display:none}
+body.computador .solo-cel{display:none}
+.joystick{width:130px;height:130px;border-radius:50%;background:#220606;
+border:3px ridge #8a6d1f;position:relative;touch-action:none;flex-shrink:0}
+.palanca{width:54px;height:54px;border-radius:50%;background:#e52521;
+position:absolute;left:38px;top:38px;border:2px solid #ffd23f}
+.botones-cel{display:flex;gap:12px}
+.botones-cel button{width:78px;height:78px;border-radius:50%;font-size:15px;font-weight:bold}
+.controles-cel.chico .joystick{width:95px;height:95px}
+.controles-cel.chico .palanca{width:40px;height:40px;left:27px;top:27px}
+.controles-cel.chico .botones-cel button{width:58px;height:58px;font-size:12px}
+.controles-cel.grande .joystick{width:165px;height:165px}
+.controles-cel.grande .palanca{width:68px;height:68px;left:48px;top:48px}
+.controles-cel.grande .botones-cel button{width:98px;height:98px;font-size:17px}
+@media(max-width:760px){aside{display:none}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="todo">
+<a href="./">◀ Volver a Minijuegos</a>
+<h1>🌭 Super Chorizo Man</h1>
+
+<div class="modos">
+<b>Estás en:</b>
+<button id="btnCel">📱 Modo celular</button>
+<button id="btnPc">💻 Modo computador</button>
+</div>
+
+<div class="fila">
+<div style="flex:1">
+<div class="ventana" id="ventana">
+<div class="barra-ventana"><span>super-chorizo-man.swf</span>
+<button id="pantalla">⛶ Pantalla completa</button></div>
+<canvas id="juego" width="800" height="450"></canvas>
+<div class="inicio" id="inicio">
+<div class="grande">🌭</div>
+<div>Aquí va el apartado inicial que diseñaremos luego</div>
+<button id="play">▶ PLAY</button>
+</div>
+</div>
+
+<!-- controles celular -->
+<div class="controles-cel" id="controlesCel">
+<div class="joystick" id="joystick"><div class="palanca" id="palanca"></div></div>
+<div class="botones-cel">
+<button id="btnTiro">🔫<br>TIRO</button>
+<button id="btnSalto">⬆<br>SALTO</button>
+</div>
+</div>
+<div class="solo-cel" style="margin-top:10px">
+Tamaño de controles:
+<button data-tam="chico">Chico</button>
+<button data-tam="">Normal</button>
+<button data-tam="grande">Grande</button>
+</div>
+</div>
+
+<aside>
+<div class="anuncio">ANUNCIO<br><br>aquí tu dibujo<br>xddd</div>
+<div class="anuncio">OTRO ANUNCIO<br><br>¡JUEGA GRATIS!</div>
+</aside>
+</div>
+
+<div class="cajita">
+<h3>🎮 Cómo jugar</h3>
+<div class="solo-pc">
+<p>Muévete, salta, junta monedas y llega a la bandera.<br>
+🌭 Chorizo: creces y aguantas un golpe extra.<br>
+🎻 Lentes de violín: invencible unos segundos.<br>
+🔫 Pistola: disparas a los enemigos.</p>
+<p><b>Controles</b> (click en uno y presiona la tecla nueva):</p>
+<button class="tecla" data-accion="izq"></button>
+<button class="tecla" data-accion="der"></button>
+<button class="tecla" data-accion="salto"></button>
+<button class="tecla" data-accion="tiro"></button>
+</div>
+<div class="solo-cel">
+<p>🕹️ <b>Joystick</b>: muévete a la izquierda y derecha.<br>
+⬆ <b>SALTO</b>: saltar, también sirve para aplastar enemigos.<br>
+🔫 <b>TIRO</b>: disparar, solo si ya agarraste la pistola.<br>
+🌭 Chorizo: creces y aguantas un golpe extra.<br>
+🎻 Lentes de violín: invencible unos segundos.</p>
+</div>
+</div>
+
+<div class="cajita">
+<h3>💬 Comentarios</h3>
+<input id="nombre" placeholder="Tu nombre">
+<textarea id="texto" placeholder="Escribe tu comentario..."></textarea>
+<button id="enviar">Comentar</button>
+<div id="lista"></div>
+</div>
+</div>
+
+<script>
+// ===== modo celular / computador =====
+const esCelular=matchMedia('(pointer:coarse)').matches||innerWidth<760;
+function ponerModo(m){
+document.body.className=m;
+btnCel.classList.toggle('activo',m=='celular');
+btnPc.classList.toggle('activo',m=='computador');
+}
+btnCel.onclick=()=>ponerModo('celular');
+btnPc.onclick=()=>ponerModo('computador');
+ponerModo(esCelular?'celular':'computador');
+document.querySelectorAll('[data-tam]').forEach(b=>
+b.onclick=()=>controlesCel.className='controles-cel '+b.dataset.tam);
+pantalla.onclick=()=>ventana.requestFullscreen&&ventana.requestFullscreen();
+let jugando=false;
+play.onclick=()=>{inicio.style.display='none';jugando=true};
+
+// ===== controles PC cambiables =====
+let controles={izq:'a',der:'d',salto:' ',tiro:'x'};
+const nombres={izq:'◀ Izquierda',der:'▶ Derecha',salto:'⬆ Salto',tiro:'🔫 Disparar'};
+let esperando=null;
+function pintarTeclas(){
+document.querySelectorAll('.tecla').forEach(b=>{
+const a=b.dataset.accion;
+b.textContent=nombres[a]+': '+(controles[a]==' '?'ESPACIO':controles[a].toUpperCase());
+})}
+document.querySelectorAll('.tecla').forEach(b=>b.onclick=()=>{
+esperando=b.dataset.accion;b.textContent='presiona una tecla...'});
+pintarTeclas();
+
+const teclas={};
+addEventListener('keydown',e=>{
+const k=e.key.toLowerCase();
+if(esperando){controles[esperando]=k;esperando=null;pintarTeclas();return}
+teclas[k]=true;if(k==' ')e.preventDefault()});
+addEventListener('keyup',e=>teclas[e.key.toLowerCase()]=false);
+
+// ===== joystick y botones celular =====
+let joyX=0;
+function moverJoy(e){
+const r=joystick.getBoundingClientRect();
+let dx=(e.touches?e.touches[0].clientX:e.clientX)-(r.left+r.width/2);
+dx=Math.max(-r.width/3,Math.min(r.width/3,dx));
+joyX=dx/(r.width/3);
+palanca.style.transform='translateX('+dx+'px)';
+}
+joystick.addEventListener('touchstart',e=>{e.preventDefault();moverJoy(e)},{passive:false});
+joystick.addEventListener('touchmove',e=>{e.preventDefault();moverJoy(e)},{passive:false});
+joystick.addEventListener('touchend',()=>{joyX=0;palanca.style.transform=''});
+function botonCel(id,accion){
+const b=document.getElementById(id);
+b.addEventListener('touchstart',e=>{e.preventDefault();teclas[accion]=true},{passive:false});
+b.addEventListener('touchend',()=>teclas[accion]=false);
+b.addEventListener('mousedown',()=>teclas[accion]=true);
+b.addEventListener('mouseup',()=>teclas[accion]=false);
+}
+botonCel('btnSalto','saltoCel');botonCel('btnTiro','tiroCel');
+
+// ===== comentarios =====
+let comentarios=JSON.parse(localStorage.getItem('comentarios-chorizo')||'[]');
+function pintarComentarios(){
+lista.innerHTML=comentarios.map(c=>
+'<div class="comentario"><b>'+c.n+'</b><br>'+c.t+'</div>').join('')
+||'<p>Todavía no hay comentarios. Sé el primero xddd</p>';
+}
+enviar.onclick=()=>{
+if(!texto.value.trim())return;
+comentarios.unshift({n:nombre.value.trim()||'Anónimo',t:texto.value.trim()});
+localStorage.setItem('comentarios-chorizo',JSON.stringify(comentarios));
+texto.value='';pintarComentarios();
+};
+pintarComentarios();
+
+// ===== el juego =====
+const c=document.getElementById('juego'),x=c.getContext('2d');
+const suelo=[{x:0,y:400,w:800,h:50},{x:140,y:320,w:130,h:20},
+{x:330,y:250,w:140,h:20},{x:540,y:320,w:130,h:20},{x:650,y:205,w:120,h:20}];
+let items=[{x:190,y:285,e:'🌭',t:false},{x:385,y:210,e:'🎻',t:false},
+{x:585,y:280,e:'🔫',t:false}];
+let monedas=[{x:90,y:360,t:false},{x:300,y:360,t:false},
+{x:480,y:360,t:false},{x:700,y:165,t:false}];
+let enemigos=[{x:280,y:368,v:1.2,vivo:true},{x:560,y:288,v:-1,vivo:true}];
+let balas=[],puntos=0,ganaste=false,perdiste=false,esperaTiro=0;
+let p={x:40,y:340,w:34,h:44,vx:0,vy:0,piso:false,dir:1,
+grande:false,pistola:false,invencible:0,herido:0};
+function toca(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
+
+function paso(){
+if(jugando&&!ganaste&&!perdiste){
+const izq=teclas[controles.izq]||teclas['arrowleft']||joyX<-0.3;
+const der=teclas[controles.der]||teclas['arrowright']||joyX>0.3;
+const salto=teclas[controles.salto]||teclas['arrowup']||teclas['saltoCel'];
+const tiro=teclas[controles.tiro]||teclas['tiroCel'];
+if(izq){p.vx=-4;p.dir=-1}else if(der){p.vx=4;p.dir=1}else p.vx=0;
+if(salto&&p.piso){p.vy=-13;p.piso=false}
+if(tiro&&p.pistola&&esperaTiro<=0){
+balas.push({x:p.x+p.w/2,y:p.y+18,vx:7*p.dir});esperaTiro=18}
+esperaTiro--;p.vy+=0.6;p.x+=p.vx;p.y+=p.vy;p.piso=false;
+for(const s of suelo){
+if(p.x+p.w>s.x&&p.x<s.x+s.w&&p.y+p.h>s.y&&p.y+p.h<s.y+28&&p.vy>=0){
+p.y=s.y-p.h;p.vy=0;p.piso=true}}
+if(p.x<0)p.x=0;if(p.x>800-p.w)p.x=800-p.w;
+if(p.invencible>0)p.invencible--;
+if(p.herido>0)p.herido--;
+for(const i of items){
+if(!i.t&&Math.abs(p.x-i.x)<42&&Math.abs(p.y-i.y)<55){i.t=true;
+if(i.e=='🌭'&&!p.grande){p.grande=true;p.w=44;p.h=58;p.y-=14}
+if(i.e=='🎻')p.invencible=420;
+if(i.e=='🔫')p.pistola=true}}
+for(const m of monedas){
+if(!m.t&&Math.abs(p.x+17-m.x)<32&&Math.abs(p.y+22-m.y)<38){m.t=true;puntos++}}
+for(const e of enemigos){if(!e.vivo)continue;
+e.x+=e.v;if(e.x<230||e.x>650)e.v*=-1;
+if(toca(p,{x:e.x,y:e.y,w:32,h:32})){
+if(p.invencible>0||p.vy>2){e.vivo=false;p.vy=-9;puntos+=2}
+else if(p.herido<=0){
+if(p.grande){p.grande=false;p.w=34;p.h=44;p.herido=90}
+else perdiste=true}}}
+for(const b of balas){b.x+=b.vx;
+for(const e of enemigos){
+if(e.vivo&&Math.abs(b.x-e.x-16)<24&&Math.abs(b.y-e.y-16)<24){
+e.vivo=false;b.x=9999;puntos+=2}}}
+if(p.x>730&&p.y<220)ganaste=true;
+}
+x.fillStyle='#5c94fc';x.fillRect(0,0,800,450);
+x.fillStyle='#fff';x.beginPath();x.arc(120,65,27,0,7);x.arc(155,65,20,0,7);x.fill();
+for(const s of suelo){x.fillStyle='#c84c0c';x.fillRect(s.x,s.y,s.w,s.h);
+x.fillStyle='#00a800';x.fillRect(s.x,s.y,s.w,8)}
+x.font='30px Verdana';
+for(const i of items)if(!i.t)x.fillText(i.e,i.x,i.y);
+for(const m of monedas)if(!m.t){x.fillStyle='#ffd700';
+x.beginPath();x.arc(m.x,m.y,11,0,7);x.fill()}
+for(const e of enemigos)if(e.vivo)x.fillText('👾',e.x,e.y+30);
+x.fillStyle='#000';
+for(const b of balas){x.beginPath();x.arc(b.x,b.y,5,0,7);x.fill()}
+x.fillStyle='#fff';x.fillRect(748,125,5,80);
+x.fillStyle='#e52521';x.beginPath();x.moveTo(753,125);
+x.lineTo(792,138);x.lineTo(753,152);x.fill();
+if(p.herido%10<6){
+x.fillStyle=p.invencible>0?'#ffd700':'#7a0d0d';
+x.fillRect(p.x,p.y,p.w,p.h);
+x.fillStyle='#f2c79b';x.fillRect(p.x+4,p.y+5,p.w-8,20);
+x.fillStyle='#000';x.fillRect(p.x+9,p.y+13,4,4);
+x.fillRect(p.x+p.w-13,p.y+13,4,4);
+if(p.invencible>0)x.fillText('🎻',p.x-4,p.y+22);
+if(p.pistola)x.fillText('🔫',p.x+(p.dir>0?p.w-8:-24),p.y+38);
+}
+x.fillStyle='#000';x.font='bold 19px Verdana';
+x.fillText('Puntos: '+puntos+(p.grande?'  🌭':'')+
+(p.pistola?'  🔫':'')+(p.invencible>0?'  🎻 '+Math.ceil(p.invencible/60):''),14,30);
+if(ganaste){x.font='bold 44px Verdana';x.fillText('¡GANASTE!',285,115)}
+if(perdiste){x.font='bold 40px Verdana';x.fillText('PERDISTE xddd',250,115);
+x.font='18px Verdana';x.fillText('recarga la página para reintentar',270,145)}
+requestAnimationFrame(paso);
+}
+paso();
+</script>
+</body>
+</html>
